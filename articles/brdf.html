@@ -90,10 +90,15 @@
     font-size: 0.88rem;
     font-weight: 500;
     color: var(--ink);
-    text-decoration: none;
+    text-decoration: underline dotted var(--accent2) 2px;
+    text-underline-offset: 4px;
     letter-spacing: 0.02em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
   }
-  .nav-links a:hover { opacity: 0.6; }
+  .nav-links a:hover {
+    color: var(--accent2);
+    text-decoration-color: transparent;
+  }
 
   /* ── Page wrapper ── */
   .page {
@@ -218,7 +223,17 @@
     margin: 3rem 0 1rem;
     padding-bottom: 0.4rem;
     border-bottom: 1px solid var(--rule);
+    position: relative;
     scroll-margin-top: 5rem;
+  }
+  h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--accent2);
   }
   h3 {
     font-family: var(--serif);
@@ -318,6 +333,7 @@
   /* ── References ── */
   #references { margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
   #references h2 { border-bottom: none; margin-top: 0; padding-bottom: 0; }
+  #references h2::before { display: none; }
   .ref-list { list-style: none; padding: 0; margin-top: 1.5rem; }
   .ref-list li {
     display: grid;

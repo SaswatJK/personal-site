@@ -1,412 +1,681 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saswat Jung Khadka — Aspiring Graphics Engineer</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Code+Pro:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saswat Jung Khadka - Aspiring Graphics Engineer</title>
-    <style>
-        :root {
-            --ink:      #1a1814;
-            --paper:    #f7f4ef;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: 'Lora', Georgia, serif;
-            line-height: 1.6;
-            color: #333;
-            background: #fff;
-        }
+<style>
+  :root {
+    --ink:      #1a1814;
+    --paper:    #f7f4ef;
+    --paper2:   #f0ece4;
+    --rule:     #d8d0c4;
+    --accent:   #8b3a2a;
+    --accent2:  #2a5a8b;
+    --muted:    #7a7060;
+    --eq-bg:    #ede9e0;
+    --max-w:    760px;
+    --serif:    'Lora', Georgia, serif;
+    --sans:     'DM Sans', sans-serif;
+    --mono:     'Source Code Pro', monospace;
+  }
 
-        header {
-            background: #fff;
-            border-bottom: 2px solid #000;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
 
-        nav {
-            padding: 0 2rem;
-            display: flex;
-            justify-content: flex-end;
-            gap: 2rem;
-        }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.8;
+  }
 
-        nav a {
-            color: #000;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s;
-            position: relative;
-            padding-bottom: 3px;
-        }
+  /* ── Site header ── */
+  .site-header {
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .site-nav {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .site-nav .brand {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .site-nav .brand:hover { opacity: 0.6; }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline dotted var(--accent2) 2px;
+    text-underline-offset: 4px;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+  .nav-links a:hover {
+    color: var(--accent2);
+    text-decoration-color: transparent;
+  }
 
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            border-bottom: 2px dotted #4A90E2;
-            transition: opacity 0.2s;
-            opacity: 1;
-        }
+  /* ── Page wrapper ── */
+  .page {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 3.5rem 2rem 6rem;
+  }
 
-        nav a:hover {
-            color: #4A90E2;
-        }
+  /* ── Hero ── */
+  .hero {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 2rem;
+    margin-bottom: 3rem;
+  }
+  .hero .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.9rem;
+  }
+  .hero .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 1.3rem;
+  }
+  .hero p.lede {
+    max-width: 58ch;
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
+  .hero .lede .highlight {
+    background: var(--paper2);
+    border-bottom: 1.5px solid var(--accent);
+    padding: 0.05rem 0.2rem;
+  }
 
-        nav a:hover::after {
-            opacity: 0;
-        }
+  /* ── Sections ── */
+  section { margin-bottom: 3.5rem; }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 1rem 2rem 3rem 2rem;
-        }
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.4rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    scroll-margin-top: 5rem;
+  }
+  h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--accent2);
+  }
+  h3 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--accent);
+  }
 
-        .hero {
-            padding: 0;
-            margin-bottom: 2rem;
-        }
+  p { margin-bottom: 1.1rem; }
 
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            transition: color 0.2s;
-        }
+  /* ── Skills box (reused .symbols-box pattern) ── */
+  .symbols-box {
+    background: var(--paper2);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.4rem 1.8rem;
+    margin-top: 1.6rem;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+  }
+  .symbols-box h3 {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-style: normal;
+    margin-bottom: 0.9rem;
+  }
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+  }
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    width: 56px;
+  }
+  .skill-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .skill-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .skill-item span {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
 
-        .hero h1:hover {
-            color: #4A90E2;
-        }
+  /* ── Reference-style list (projects / articles) ── */
+  .ref-list { list-style: none; margin-top: 0.5rem; }
+  .ref-list li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr auto;
+    gap: 0.4rem 0.8rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .ref-list li:first-child { padding-top: 0; }
+  .ref-list li:last-child { border-bottom: none; }
+  .ref-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    padding-top: 0.15rem;
+    font-weight: 600;
+  }
+  .ref-content { grid-column: 2; }
+  .ref-content h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline;
+  }
+  .ref-content .role {
+    font-style: italic;
+    color: var(--muted);
+    font-family: var(--serif);
+  }
+  .ref-content p {
+    margin: 0.35rem 0 0.45rem;
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+  .ref-content a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-bottom: 1px dotted var(--accent2);
+  }
+  .ref-content a:hover { color: var(--accent); border-color: var(--accent); }
+  .ref-status {
+    grid-column: 3;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    align-self: start;
+    margin-top: 0.15rem;
+  }
+  .status-present { color: #2a6e3f; background: #e3f0e6; border: 1px solid #b9d9c1; }
+  .status-hold    { color: var(--muted); background: var(--paper2); border: 1px solid var(--rule); }
+  .status-done    { color: var(--accent2); background: #e6edf3; border: 1px solid #c3d4e3; }
 
-        .hero p {
-            font-size: 1.1rem;
-            color: #666;
-        }
+  @media (max-width: 560px) {
+    .ref-list li { grid-template-columns: 1fr; }
+    .ref-num { display: none; }
+    .ref-content { grid-column: 1; }
+    .ref-status { grid-column: 1; justify-self: start; margin-top: 0.3rem; }
+  }
 
-        section {
-            margin-bottom: 2.5rem;
-        }
+  /* ── Articles list ── */
+  .article-card {
+    display: block;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    background: var(--paper2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.15s;
+  }
+  .article-card:hover { background: #eae5da; }
+  .article-card .article-meta {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .article-card h3 {
+    font-style: normal;
+    color: var(--ink);
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .article-card .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+  }
+  .article-card .tag {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.55rem;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+  .article-card p {
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    color: var(--ink);
+    margin-bottom: 0;
+  }
 
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.3rem;
-            border-bottom: 2px solid #000;
-            transition: color 0.2s;
-        }
+  /* ── Hobbies ── */
+  .hobbies-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .hobby-chip {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.4rem 0.9rem;
+    background: var(--paper2);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    color: var(--ink);
+  }
 
-        h2:hover {
-            color: #4A90E2;
-        }
+  /* ── Contact / footer ── */
+  .site-footer {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.6rem;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .site-footer a { color: var(--accent2); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
 
-        h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.6rem;
-            margin-top: 1.2rem;
-        }
+  @media (max-width: 600px) {
+    .page { padding: 2rem 1.2rem 5rem; }
+    body { font-size: 16px; }
+    .site-nav { padding: 0.8rem 1.2rem; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+    .nav-links { gap: 1.2rem; }
+  }
 
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 
-        .highlight {
-            background: #E3F2FD;
-            color: #1a1a1a;
-            padding: 0.2rem 0.4rem;
-        }
+  @keyframes pulse-live {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(42, 110, 63, 0.35); }
+    50%      { box-shadow: 0 0 0 4px rgba(42, 110, 63, 0); }
+  }
 
-        .current-list {
-            margin: 1.5rem 0;
-        }
+  @keyframes underline-grow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
 
-        .current-item {
-            padding: 0.8rem 0;
-            padding-left: 1.5rem;
-            border-left: 3px solid #000;
-            margin-bottom: 0.8rem;
-        }
+  /* Hero: staggered entrance on load */
+  .hero-in {
+    opacity: 0;
+    animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero .eyebrow.hero-in    { animation-delay: 0.05s; }
+  .hero h1.hero-in          { animation-delay: 0.15s; }
+  .hero .tagline.hero-in    { animation-delay: 0.28s; }
+  .hero p.lede.hero-in      { animation-delay: 0.4s; }
+  .hero .symbols-box.hero-in{ animation-delay: 0.52s; }
 
-        .current-item h4 {
-            font-size: 1rem;
-            margin-bottom: 0.2rem;
-        }
+  /* Scroll reveal for list/card items */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
-        .current-item p {
-            color: #555;
-            line-height: 1.5;
-            font-size: 0.95rem;
-        }
+  /* Section headings underline draws in on reveal */
+  h2.reveal {
+    border-bottom-color: transparent;
+    position: relative;
+  }
+  h2.reveal::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 1px;
+    background: var(--rule);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  }
+  h2.reveal.is-visible::after { transform: scaleX(1); }
 
-        .current-item a {
-            color: #4A90E2;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: opacity 0.2s;
-        }
+  /* Live pulse only on Present status — encodes "active right now" */
+  .status-present {
+    animation: pulse-live 2.6s ease-in-out infinite;
+  }
 
-        .current-item a:hover {
-            opacity: 0.7;
-        }
+  /* Nav link underline is a dotted border-bottom (see .nav-links a above);
+     it fades out on hover to match the article page exactly. */
 
-        .hobbies-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            margin-top: 1rem;
-        }
+  /* Row hover lift for reference list + article card */
+  .ref-list li {
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .ref-list li:hover {
+    background: var(--paper2);
+    transform: translateX(4px);
+  }
+  .article-card {
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .article-card:hover {
+    transform: translateX(4px);
+  }
 
-        .hobby-item {
-            font-weight: 500;
-        }
+  /* Ref numbers count up in color on row hover */
+  .ref-num { transition: color 0.2s ease; }
+  .ref-list li:hover .ref-num { color: var(--accent2); }
 
-        .skills-grid {
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
+  /* Hobby chip playful hover */
+  .hobby-chip {
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .hobby-chip:hover {
+    transform: translateY(-2px);
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
 
-        .skill-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-        }
+  /* Nav CV link is a plain download link; no button styling needed. */
 
-        .skill-icon {
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .skill-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .articles {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .article-card {
-            padding: 1.5rem 0;
-            padding-left: 1.5rem;
-            border-left: 3px solid #000;
-            transition: opacity 0.2s;
-            background: #fff;
-            margin-bottom: 1rem;
-        }
-
-        .article-card:hover {
-            opacity: 0.7;
-        }
-
-        .article-card h3 {
-            margin-top: 0;
-            margin-bottom: 0.5rem;
-        }
-
-        .article-meta {
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-
-          .article-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-          }
-          .tag {
-            font-family: var(--sans);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            padding: 0.25rem 0.65rem;
-            border: 1.5px solid var(--ink);
-            color: var(--ink);
-            background: transparent;
-            cursor: default;
-            transition: background 0.15s, color 0.15s;
-          }
-        .article-card p {
-            margin-top: 0.5rem;
-            line-height: 1.6;
-        }
-
-        .article-card a {
-            color: #000;
-            text-decoration: none;
-        }
-
-        .cv-link {
-            display: inline-block;
-            background: #000;
-            color: #fff;
-            padding: 0.8rem 1.5rem;
-            text-decoration: none;
-            font-weight: 500;
-            transition: opacity 0.2s;
-            margin-top: 1.5rem;
-        }
-
-        .cv-link:hover {
-            opacity: 0.8;
-        }
-
-        footer {
-            border-top: 2px solid #000;
-            text-align: center;
-            color: #666;
-        }
-    </style>
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in, .reveal, h2.reveal::after, .status-present {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    * { scroll-behavior: auto !important; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#articles">Articles</a>
-            <a href="#hobbies">Hobbies</a>
-            <a href="static/CV.pdf" target="_blank">CV</a>
-        </nav>
-    </header>
 
-    <div class="container">
-        <div class="hero">
-            <h1>Saswat Jung Khadka</h1>
-            <p>Aspiring CS researcher</p>
-        </div>
-
-        <section id="about">
-            <h2>About me</h2>
-            <p class="about-text">
-                Hello! I am <span class="highlight">Saswat Jung Khadka</span>. I am a Computer Science student. I am currently learning graphics programming, computer architectures, compilers, and functional programming. I am interested in low level CS topics.
-            </p>
-
-            <h3>What I know and am learning</h3>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <div class="skill-icon">
-                        <img src="static/C.png" alt="C">
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-icon">
-                        <img src="static/Cpp.png" alt="C++">
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-icon">
-                        <img src="static/OpenGL.png" alt="OpenGL">
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-icon">
-                        <img src="static/HTMX.png" alt="HTMX">
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-icon">
-                        <img src="static/GOlang.png" alt="Go">
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-icon">
-                        <img src="static/Direct12.png" alt="DirectX">
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-icon">
-                        <img src="static/Haskell.png" alt="Haskell">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2>Ongoing Projects</h2>
-            <div class="current-list">
-                <div class="current-item">
-                    <h4>DirectX Engine</h4>
-                    <p>Project used to learn DirectX 12, will be used to do atmospheric scattering, volumetric clouds.</p>
-                    <a href="https://github.com/saswatjk/directx-practice" target="_blank">→ View on GitHub</a>
-                </div>
-                 <div class="current-item">
-                    <h4>PBRt</h4>
-                    <p>A pathtracer in C. It's CPU based right now. Will use HIP-RT later.</p>
-                    <a href="https://gitlab.com/saswatjungkhadka/pbrt" target="_blank">→ View on Gitlab</a>
-                </div>
-                <div class="current-item">
-                    <h4>Music Torrent</h4>
-                        <p>A torrent client built in GO that also acts as a music player.</p>
-                    <a href="https://github.com/saswatjk/MusicTorrent" target="_blank">→ View on GitHub</a>
-                </div>
-            </div>
-
-            <h2>Onfocused Projects</h2>
-            <div class="current-list">
-                <div class="current-item">
-                    <h4>DOS-Demos</h4>
-                    <p>Collection of 8086 demos for dos emulators.</p>
-                    <a href="https://github.com/saswatjk/DOSDemofun" target="_blank">→ View on GitHub</a>
-                </div>
-                <div class="current-item">
-                    <h4>Compiler</h4>
-                    <p>Compiler built from scratch in C. Uses compiler theory learnt in school.</p>
-                    <a href="https://github.com/saswatjk/MinimalCompiler" target="_blank">→ View on GitHub</a>
-                </div>
-            </div>
-        </section>
-        <section id="articles">
-            <h2>Articles</h2>
-            <div class="articles">
-                <div class="article-card">
-                    <a href="articles/brdf.html">
-                        <div class="article-meta">April 2026</div>
-                        <h3>Microfacet BRDF equations from scratch.</h3>
-                        <div class="article-tags">
-                            <span class="tag">Computer Science</span>
-                            <span class="tag">Graphics Programming</span>
-                            <span class="tag">Calculus</span>
-                            <span class="tag">Geometry</span>
-                            <span class="tag">Rendering</span>
-                        </div>
-                        <p>I derive the famous Specular and Diffuse BRDFs from scratch, from first principles.</p>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section id="hobbies">
-            <h2>Hobbies & Interests</h2>
-            <div class="hobbies-list">
-                <div class="hobby-item">Game Development</div>
-                <div class="hobby-item">Graphics</div>
-                <div class="hobby-item">Literature</div>
-            </div>
-        </section>
+<header class="site-header">
+  <nav class="site-nav">
+    <a href="#" class="brand">Saswat Jung Khadka</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#articles">Articles</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="static/CV.pdf" download>CV</a>
     </div>
+  </nav>
+</header>
 
-    <footer>
-        <p>&copy; 2025 | Saswat Jung Khadka | saswatjungkhadka@gmail.com</p>
-    </footer>
+<div class="page">
+
+  <header class="hero" id="about">
+    <p class="eyebrow hero-in">Portfolio &nbsp;·&nbsp; 2026</p>
+    <h1 class="hero-in">Saswat Jung Khadka</h1>
+    <p class="tagline hero-in">Aspiring graphics researcher</p>
+    <p class="lede hero-in">
+      I'm a <span class="highlight">CS graduate</span> who loves graphics and compilers. I love reading CS theory, and I like *trying* to apply that theory in my projects, which is why I have too many to count, and also why I've abandoned a number of them. I just love learning new stuff, and I'm constantly wondering what to learn next, and how it'll help me become a proud expert when I'm old. Someone who can treat CS as a science and art with respect.
+    </p>
+
+    <div class="symbols-box hero-in">
+      <h3>Toolbox</h3>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/C.png" alt="C"></div>
+          <span>C</span>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/Cpp.png" alt="C++"></div>
+          <span>C++</span>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/GOlang.png" alt="Go"></div>
+          <span>Go</span>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/OCaml.png" alt="OCaml"></div>
+          <span>OCaml</span>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/OpenGL.png" alt="OpenGL"></div>
+          <span>OpenGL</span>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/Direct12.png" alt="DirectX 12"></div>
+          <span>DirectX 12</span>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/Haskell.png" alt="Haskell"></div>
+          <span>Haskell</span>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><img src="static/HTMX.png" alt="HTMX"></div>
+          <span>HTMX</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2 class="reveal">Projects</h2>
+    <ol class="ref-list">
+
+      <li class="reveal">
+        <span class="ref-num">01</span>
+        <span class="ref-content">
+          <h4>SG_API</h4> — <span class="role">Graphics API in C++ for the VMWGFX DRM/KMS driver</span>
+          <p>Implementation of my own simple graphics API. It talks to the VMWGFX driver through IOCTLs.</p>
+          <a href="https://github.com/saswatjk/sg_api" target="_blank" rel="noopener">→ github.com/saswatjk/sg_api</a>
+        </span>
+        <span class="ref-status status-present">Ongoing</span>
+      </li>
+
+      <li class="reveal">
+        <span class="ref-num">02</span>
+        <span class="ref-content">
+          <h4>PBRT</h4> — <span class="role">Physically based path tracer in C and HIPRT</span>
+          <p>Ongoing physically based path tracer in C. Firstly done in CPU, integrating with HIP-RT.</p>
+          <a href="https://gitlab.com/saswatjungkhadka/pbrt" target="_blank" rel="noopener">→ gitlab.com/saswatjungkhadka/pbrt</a>
+        </span>
+        <span class="ref-status status-present">Ongoing</span>
+      </li>
+
+      <li class="reveal">
+        <span class="ref-num">03</span>
+        <span class="ref-content">
+          <h4>DXR Renderer</h4> — <span class="role">Renderer in D3D12 and C++ that uses DXR</span>
+          <p>Ongoing project to learn renderer architecture and D3D12.</p>
+          <a href="https://github.com/SaswatJK/directx-practice" target="_blank" rel="noopener">→ github.com/SaswatJK/directx-practice</a>
+        </span>
+        <span class="ref-status status-present">Ongoing</span>
+      </li>
+
+      <li class="reveal">
+        <span class="ref-num">04</span>
+        <span class="ref-content">
+          <h4>HIP-NN</h4> — <span class="role">A neural network abstraction library in HIP, C style C++</span>
+          <p>Started this project to learn neural networks from scratch while also learning HIP programming. Nearly finished — just tying up the last few loose ends.</p>
+          <a href="https://gitlab.com/saswatjungkhadka/AMDGPULearn" target="_blank" rel="noopener">→ gitlab.com/saswatjungkhadka/AMDGPULearn</a>
+        </span>
+        <span class="ref-status status-present">Ongoing</span>
+      </li>
+
+      <li class="reveal">
+        <span class="ref-num">05</span>
+        <span class="ref-content">
+          <h4>Music Torrent</h4> — <span class="role">A torrent client that can download and play music</span>
+          <p>Torrent client that focuses on music, so it can download and play at the same time. High usage of concurrency.</p>
+          <a href="https://github.com/SaswatJK/MusicTorrent" target="_blank" rel="noopener">→ github.com/SaswatJK/MusicTorrent</a>
+        </span>
+        <span class="ref-status status-hold">On hold</span>
+      </li>
+
+      <li class="reveal">
+        <span class="ref-num">06</span>
+        <span class="ref-content">
+          <h4>Minimal Compiler</h4> — <span class="role">Simple compiler made in C</span>
+          <p>A simple compiler built from scratch using compiler theory. Each stage of compiler theory can be traced throughout.</p>
+          <a href="https://github.com/SaswatJK/MinimalCompiler" target="_blank" rel="noopener">→ github.com/SaswatJK/MinimalCompiler</a>
+        </span>
+        <span class="ref-status status-done">Done</span>
+      </li>
+
+      <li class="reveal">
+        <span class="ref-num">07</span>
+        <span class="ref-content">
+          <h4>Injected</h4> — <span class="role">Video game made with SFML in C++</span>
+          <p>C++ and SFML to make a topdown game engine. Extended the 'from scratch' philosophy to art and music, which are also original. Group project — I did game physics and art.</p>
+          <a href="https://github.com/kripesh101/injected" target="_blank" rel="noopener">→ github.com/kripesh101/injected</a>
+        </span>
+        <span class="ref-status status-done">Done</span>
+      </li>
+
+    </ol>
+  </section>
+
+  <section id="articles">
+    <h2 class="reveal">Articles</h2>
+    <a class="article-card reveal" href="articles/brdf.html">
+      <div class="article-meta">April 2026 &nbsp;·&nbsp; 25 min read</div>
+      <h3>Microfacet BRDFs from Scratch</h3>
+      <div class="article-tags">
+        <span class="tag">Computer Science</span>
+        <span class="tag">Graphics Programming</span>
+        <span class="tag">Calculus</span>
+        <span class="tag">Geometry</span>
+        <span class="tag">Rendering</span>
+      </div>
+      <p>I derive the famous Specular and Diffuse BRDFs from scratch, from first principles.</p>
+    </a>
+  </section>
+
+  <section id="hobbies">
+    <h2 class="reveal">Hobbies &amp; Interests</h2>
+    <div class="hobbies-list reveal">
+      <span class="hobby-chip">Philosophy</span>
+      <span class="hobby-chip">Economics</span>
+      <span class="hobby-chip">Literature</span>
+      <span class="hobby-chip">Graphics Programming</span>
+      <span class="hobby-chip">Programming Language Theory</span>
+      <span class="hobby-chip">Functional Programming</span>
+      <span class="hobby-chip">Game Development</span>
+      <span class="hobby-chip">Artsy Indie Games</span>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 &nbsp;|&nbsp; Saswat Jung Khadka &nbsp;|&nbsp; <a href="mailto:saswatjungkhadka@gmail.com">saswatjungkhadka@gmail.com</a></p>
+</footer>
+
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    
+    document.querySelectorAll('.ref-list').forEach(list => {
+      [...list.children].forEach((li, i) => {
+        li.style.transitionDelay = `${Math.min(i * 60, 300)}ms`;
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } else {
+    
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
 </body>
 </html>
