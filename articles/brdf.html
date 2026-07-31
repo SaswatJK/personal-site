@@ -223,17 +223,7 @@
     margin: 3rem 0 1rem;
     padding-bottom: 0.4rem;
     border-bottom: 1px solid var(--rule);
-    position: relative;
     scroll-margin-top: 5rem;
-  }
-  h2::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    width: 2.5rem;
-    height: 2px;
-    background: var(--accent2);
   }
   h3 {
     font-family: var(--serif);
@@ -332,8 +322,7 @@
 
   /* ── References ── */
   #references { margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
-  #references h2 { border-bottom: none; margin-top: 0; padding-bottom: 0; }
-  #references h2::before { display: none; }
+  #references h2 { margin-top: 0; }
   .ref-list { list-style: none; padding: 0; margin-top: 1.5rem; }
   .ref-list li {
     display: grid;
@@ -468,7 +457,7 @@ This derivation is not novel, I read through 5 very important papers shuffling a
 </section>
 
 <section id="symbols">
-  <h2>Important Symbols</h2>
+  <h2><span>Important Symbols</span></h2>
   <div class="symbols-box">
     <h3>Notation reference</h3>
     <div class="symbols-grid">
@@ -493,7 +482,7 @@ This derivation is not novel, I read through 5 very important papers shuffling a
 </section>
 
 <section id="brdf">
-  <h2>The BRDF</h2>
+  <h2><span>The BRDF</span></h2>
 
 <p>
 When a light hits any "thing", it will either be transmitted (refracted), reflected, or absorbed. Absorption happens when the atom that is hit by the light takes the energy of the light and it reaches an excited state. Eventually, the energy is spit out, if it's emitted as visible light then that phenomenon is known as Photoluminescence. This isn't really important to Rendering as we rarely have to simulate that phenomena on production or real-time renderers. BRDF deals with the reflection of light. If we want to emulate the transmission as well, it'll require another function with a very similar name, the BTDF.
@@ -559,7 +548,7 @@ $L_i$ is the incoming light from a direction $i$, $\theta_i$ is the light incide
 </section>
 
 <section id="microgeometry">
-  <h2>Microgeometry and Microfacets</h2>
+  <h2><span>Microgeometry and Microfacets</span></h2>
 <p>
 A 'smooth' surface to our eye will have extreme difference in elevation as we zoom in. There will be many bumps in the microscopic scale.
 </p>
@@ -639,7 +628,7 @@ There's an infinite amount of vectors as normals that a point can have. These no
 Integrating for each point in $\mathcal{M}'$ gives the same 'area' as integrating for each point in a unit sphere with the same normals, because $D(\omega_m)$ gives the weight for each of those normals. Reminder that even in the unit sphere integral, the $D(\omega_m)$ goes through each point in the microsurface and checks the normal of each point. So, for the whole microsurface, or the whole unit circle, it gives the microsurface area.
 </p>
 
-<h2 id="visible">Visible microfacets</h2>
+<h2 id="visible"><span>Visible microfacets</span></h2>
 
 <p>
 Since a surface is made up of microsurfaces (Figure 2), the projections will be that of each point in the microsurfaces. Not all the points in the microsurfaces are actually visible, depending on the viewing angle. The visibility also depends on what's known as a 'microsurface profile'. The same distribution of normals can have different behaviors and have different visibility depending on how the normals are distributed along the microsurfaces.
@@ -703,7 +692,7 @@ We can replace the whole integral in the numerator with another numerator that a
 </div>
 
 
-<h2 id="statistical">Statistical BRDFs</h2>
+<h2 id="statistical"><span>Statistical BRDFs</span></h2>
 
 <p>
 $L(\omega_o, \omega_m)$ is the outgoing radiance at a direction $\omega_m$. Using basic calculus, we can rewrite it as:
@@ -767,7 +756,7 @@ The macro BRDF is given in <a href="#eq-i" class="eq-ref">(i)</a>. We can replac
 This statistical model of BRDF covers the light before it bounces from the microsurface. After it bounces, it could get blocked by another microsurface, for that, we use a function known as the shadow-masking function ($G_1$). It will take into account the incident direction of the light as well. This is the general form of a BRDF. If we assume the microfacets to be a perfect mirror then we will get Specular BRDF and if we assume it to be a perfect lambertian surface that diffsue light, then we get the Diffuse BRDF.
 </p>
 
-<h2 id="specular">Specular BRDF</h2>
+<h2 id="specular"><span>Specular BRDF</span></h2>
 
 <p>A simple generic specular BSDF will look like this <a class="cite" href="#ref-ggx">[3]</a>:</p>
 
@@ -853,7 +842,7 @@ This is the Specular form of the macro BRDF. It can be solved by choosing approp
 </p>
 
 
-<h2 id="diffuse">Diffuse BRDFs</h2>
+<h2 id="diffuse"><span>Diffuse BRDFs</span></h2>
 
 <p>It is well known that the Diffuse micro BRDF $= 1/\pi$. So the diffuse BRDF will just be:</p>
 
@@ -866,7 +855,7 @@ This is the Specular form of the macro BRDF. It can be solved by choosing approp
 This equation is actually not solved by renderers. Either approximations are used or there's sampling done for a number of incoming light direction using monte carlo simulation.
 </p>
 
-<h2 id="diffuse-micro">Diffuse micro BRDF</h2>
+<h2 id="diffuse-micro"><span>Diffuse micro BRDF</span></h2>
 
 <p>
 Remember that a physically accurate BRDF has the property of conservation of energy:
@@ -921,7 +910,7 @@ $$\text{BRDF} \cdot \frac{1}{2} \cdot 2\pi = 1$$
 </div>
 
 <section id="conclusion">
-  <h2>Conclusion</h2>
+  <h2><span>Conclusion</span></h2>
   <p>
     We have derived these the necessary equation to get started with BRDFs. This article may even serve as a basic refresher for calculus, though I have not done that great of a job at providing intuition. To understand how to actually solve these equations is a different ballpark.
     </p>
@@ -933,7 +922,7 @@ $$\text{BRDF} \cdot \frac{1}{2} \cdot 2\pi = 1$$
 </section>
 
 <section id="references">
-  <h2>References</h2>
+  <h2><span>References</span></h2>
   <ol class="ref-list">
     <li id="ref-wynn">
       <span class="ref-num">[1]</span>

@@ -654,7 +654,7 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!prefersReduced && 'IntersectionObserver' in window) {
-    
+
     document.querySelectorAll('.ref-list').forEach(list => {
       [...list.children].forEach((li, i) => {
         li.style.transitionDelay = `${Math.min(i * 60, 300)}ms`;
@@ -672,7 +672,7 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   } else {
-    
+
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
   }
 </script>
